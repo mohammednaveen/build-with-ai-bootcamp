@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinemood — Insufficient Data &amp; Error (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fae90da3b4b5a942===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F5EB',
+        'on-background': '#242923',
+        'surface': '#FFFFFF',
+        'on-surface': '#242923',
+        'primary-sage': '#DDE8D5',
+        'on-primary-sage': '#242923',
+        'muted-sage': '#A9C49B',
+        'on-muted-sage': '#242923',
+        'butter-yellow': '#F4E6AD',
+        'on-butter-yellow': '#242923',
+        'soft-blush': '#F1D9D4',
+        'on-soft-blush': '#242923',
+        'powder-blue': '#D9E7E8',
+        'on-powder-blue': '#242923',
+        'primary-text': '#242923',
+        'secondary-text': '#70786D',
+        'border': '#D8DED3',
+        'white': '#FFFFFF',
+        'verdict-good': '#DDEBD8',
+        'on-verdict-good': '#315E39',
+        'verdict-average': '#F5EAC4',
+        'on-verdict-average': '#826321',
+        'verdict-bad': '#F1D9D4',
+        'on-verdict-bad': '#8B4840',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Compact Mobile Header -->
+    <header class="w-full border-b border-border bg-background">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary-sage border border-border text-primary-text">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">theaters</span>
+          </span>
+          <span class="font-display text-headline-sm text-primary-text" data-design-text-token="headline-sm">Cinemood</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button type="button" id="mode-insufficient-btn" class="px-gutter-sm py-1.5 rounded-full bg-primary-text text-white font-label text-label-md">
+            <span data-design-text-token="label-md">Low data</span>
+          </button>
+          <button type="button" id="mode-error-btn" class="px-gutter-sm py-1.5 rounded-full bg-surface border border-border text-primary-text font-label text-label-md">
+            <span data-design-text-token="label-md">Error</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Insufficient Data Panel -->
+      <section id="insufficient-panel" role="alert" class="bg-powder-blue border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="px-gutter-sm py-1 rounded-full bg-surface border border-border font-mono text-mono-sm text-primary-text" data-design-text-token="mono-sm">INSUFFICIENT SAMPLE</span>
+          <span class="font-mono text-mono-sm text-on-powder-blue tabular-nums" data-design-text-token="mono-sm">11 / 25</span>
+        </div>
+
+        <h1 class="font-display text-headline-lg-mobile text-on-powder-blue" data-design-text-token="headline-lg-mobile">
+          The Quiet Archive (2025)
+        </h1>
+
+        <p class="font-body text-body-md text-on-powder-blue text-pretty" data-design-text-token="body-md">
+          Only 11 verified public reviews are available right now. Cinemood requires at least 25 reviews before issuing a verdict so we never invent sentiment.
+        </p>
+
+        <div class="bg-surface border border-border rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary-text text-headline-sm shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+          <p class="font-body text-body-sm text-secondary-text text-pretty" data-design-text-token="body-sm">
+            We never extrapolate percentages or audience insights from small samples.
+          </p>
+        </div>
+      </section>
+
+      <!-- Not Found Error Panel -->
+      <section id="error-panel" hidden role="alert" class="bg-verdict-bad border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-headline-sm text-on-verdict-bad" aria-hidden="true">error</span>
+          <span class="font-mono text-mono-sm text-on-verdict-bad" data-design-text-token="mono-sm">SEARCH ERROR · NO MATCH</span>
+        </div>
+        <h1 class="font-display text-headline-lg-mobile text-on-verdict-bad" data-design-text-token="headline-lg-mobile">
+          We couldn&#39;t find that movie.
+        </h1>
+        <p class="font-body text-body-md text-on-verdict-bad text-pretty" data-design-text-token="body-md">
+          Check the title spelling, include the release year if it&#39;s a remake, or try another film below.
+        </p>
+      </section>
+
+      <!-- Search Another Movie -->
+      <section class="bg-surface border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-primary-text" data-design-text-token="headline-sm">Search another movie</h2>
+        <form id="retry-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm bg-background border border-border rounded-xl px-gutter-md py-2.5 focus-within:border-primary-text focus-within:ring-2 focus-within:ring-primary-sage">
+            <span class="material-symbols-outlined text-secondary-text text-headline-sm" aria-hidden="true">search</span>
+            <input id="retry-input" type="search" aria-label="Search for another movie" placeholder="Try Past Lives, Dune: Part Two..." class="w-full border-0 bg-transparent p-0 font-body text-body-md text-primary-text placeholder:text-secondary-text focus:ring-0">
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-primary-text text-white font-label text-label-lg hover:bg-on-verdict-good transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Analyse movie</span>
+          </button>
+        </form>
+        <p id="retry-feedback" class="font-mono text-mono-sm text-secondary-text" hidden data-design-text-token="mono-sm"></p>
+      </section>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="border-t border-border bg-background px-gutter-md py-gutter-md">
+      <p class="font-mono text-mono-sm text-on-background text-center" data-design-text-token="mono-sm">CINEMOOD · NO FABRICATED DATA</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const insBtn = document.getElementById("mode-insufficient-btn");
+      const errBtn = document.getElementById("mode-error-btn");
+      const insPanel = document.getElementById("insufficient-panel");
+      const errPanel = document.getElementById("error-panel");
+
+      function setMode(mode) {
+        const isErr = mode === "error";
+        insPanel.hidden = isErr;
+        errPanel.hidden = !isErr;
+        insBtn.className = "px-gutter-sm py-1.5 rounded-full font-label text-label-md " + (!isErr ? "bg-primary-text text-white" : "bg-surface border border-border text-primary-text");
+        errBtn.className = "px-gutter-sm py-1.5 rounded-full font-label text-label-md " + (isErr ? "bg-primary-text text-white" : "bg-surface border border-border text-primary-text");
+      }
+
+      insBtn.addEventListener("click", () => setMode("insufficient"));
+      errBtn.addEventListener("click", () => setMode("error"));
+
+      document.getElementById("retry-search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("retry-input").value.trim();
+        const fb = document.getElementById("retry-feedback");
+        fb.hidden = false;
+        fb.textContent = val ? `Searching verified index for "${val}"...` : "Please enter a movie title first.";
+      });
+    })();
+  </script>
+
+
+</body></html>

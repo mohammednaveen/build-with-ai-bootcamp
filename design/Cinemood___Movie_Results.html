@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinemood — Movie Analysis Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fae90da3b4b5a942===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F5EB',
+        'on-background': '#242923',
+        'surface': '#FFFFFF',
+        'on-surface': '#242923',
+        'primary-sage': '#DDE8D5',
+        'on-primary-sage': '#242923',
+        'muted-sage': '#A9C49B',
+        'on-muted-sage': '#242923',
+        'butter-yellow': '#F4E6AD',
+        'on-butter-yellow': '#242923',
+        'soft-blush': '#F1D9D4',
+        'on-soft-blush': '#242923',
+        'powder-blue': '#D9E7E8',
+        'on-powder-blue': '#242923',
+        'primary-text': '#242923',
+        'secondary-text': '#70786D',
+        'border': '#D8DED3',
+        'white': '#FFFFFF',
+        'verdict-good': '#DDEBD8',
+        'on-verdict-good': '#315E39',
+        'verdict-average': '#F5EAC4',
+        'on-verdict-average': '#826321',
+        'verdict-bad': '#F1D9D4',
+        'on-verdict-bad': '#8B4840',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-butter-yellow selection:text-primary-text">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Restrained Editorial Navigation -->
+    <header class="w-full border-b border-border bg-background">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-text rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary-sage border border-border text-primary-text">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">theaters</span>
+          </span>
+          <span class="font-display text-headline-sm text-primary-text tracking-tight" data-design-text-token="headline-sm">Cinemood</span>
+        </a>
+        <nav aria-label="Film switcher" class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-on-background hidden md:inline" data-design-text-token="mono-sm">SAMPLE FILMS:</span>
+          <button type="button" data-film="past-lives" class="film-tab px-gutter-md py-1.5 rounded-full bg-primary-text text-white font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Past Lives</span>
+          </button>
+          <button type="button" data-film="napoleon" class="film-tab px-gutter-md py-1.5 rounded-full bg-surface border border-border text-primary-text hover:bg-butter-yellow font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Napoleon</span>
+          </button>
+          <button type="button" data-film="madame-web" class="film-tab px-gutter-md py-1.5 rounded-full bg-surface border border-border text-primary-text hover:bg-soft-blush font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Madame Web</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Editorial Two-Column Results Layout -->
+    <main id="top" class="flex-1 w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Rail: Movie Poster, Metadata & Review Source Transparency -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+            <img id="movie-poster" src="https://lh3.googleusercontent.com/aida/ALJJyrC2g3IDbLB1hI1RfYXusDTn4eiVmE2ekXa3T_LF3hmQ47cGDEttrRuhxKS5NDjO96abnT-Z5ByXYrltHYe4AXWOAS9k16zz00dnoBVgHyjV2tHrqG-_QBVN90mkquBfWlFOCjd4Wz0kCgbZlDH7EurP_e5kfsv_8aAxeac7sqIoLD3FCdAZx26ORfG3G9oONvFVz0LzWKZhUylPGJv_4d1mcBwgFSt4Aqhfj9C3jO2cq3hDXU-4EBlQyDQ" alt="Editorial poster for Past Lives" class="w-full aspect-[2/3] object-cover rounded-lg border border-border" data-stitch-original-src="3d63d8604cffe86d===../../images/poster_past_lives.jpg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 id="movie-title" class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Past Lives</h1>
+              <p id="movie-meta" class="font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">2023 · CELINE SONG · 106 MIN</p>
+              <p id="movie-genre" class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Drama · Romance · A24</p>
+            </div>
+          </article>
+
+          <!-- Review Source & Sample Transparency -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="filled" class="bg-butter-yellow border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-on-butter-yellow" data-design-text-token="mono-sm">REVIEW SAMPLE</span>
+              <span id="sample-count-badge" class="font-mono text-mono-sm text-on-butter-yellow tabular-nums" data-design-text-token="mono-sm">N = 1,420</span>
+            </div>
+            <p id="sample-sources" class="font-body text-body-sm text-on-butter-yellow text-pretty" data-design-text-token="body-sm">
+              Aggregated from 1,420 verified public reviews across Letterboxd, Rotten Tomatoes Audience, and Metacritic User.
+            </p>
+            <p class="font-body text-body-sm text-on-butter-yellow text-pretty pt-gutter-xs border-t border-border" data-design-text-token="body-sm">
+              This reflects the collected review sample, not the opinion of every moviegoer.
+            </p>
+          </article>
+        </aside>
+
+        <!-- Right Primary Column: Verdict + Summary Above the Fold, Sentiment, Insights -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+          <!-- Verdict & One-Sentence Summary Card (Immediately visible above the fold) -->
+          <section aria-label="Audience verdict and summary" class="bg-surface border border-border rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span id="verdict-pill" data-component-id="badge-verdict-good" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-verdict-good text-on-verdict-good border border-border">
+                  <span id="verdict-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">sentiment_satisfied</span>
+                  <span id="verdict-label" class="font-display text-headline-lg-mobile md:text-headline-lg" data-design-text-token="headline-lg">Good</span>
+                </span>
+                <span class="font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">AUDIENCE VERDICT</span>
+              </div>
+              <span id="verdict-date" class="font-mono text-mono-sm text-secondary-text tabular-nums" data-design-text-token="mono-sm">UPDATED DEC 2026</span>
+            </div>
+
+            <p id="audience-summary" class="font-body text-body-lg text-primary-text max-w-prose text-pretty" data-design-text-token="body-lg">
+              Viewers praised the quiet emotional restraint and lived-in performances, while a smaller group wished for a brisker middle act.
+            </p>
+
+            <!-- Secondary Actions -->
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <button type="button" id="copy-summary-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface border border-border font-label text-label-md text-primary-text hover:bg-butter-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-text transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-md">Copy summary</span>
+              </button>
+              <button type="button" id="share-results-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface border border-border font-label text-label-md text-primary-text hover:bg-powder-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-text transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">share</span>
+                <span data-design-text-token="label-md">Share results</span>
+              </button>
+              <button type="button" id="toggle-search-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary-sage border border-border font-label text-label-md text-on-primary-sage hover:bg-muted-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-text transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">search</span>
+                <span data-design-text-token="label-md">Search another movie</span>
+              </button>
+            </div>
+
+            <!-- Inline Quick Search (revealed on click) -->
+            <form id="quick-search-form" hidden role="search" class="pt-gutter-sm border-t border-border flex items-center gap-gutter-sm">
+              <input id="quick-search-input" type="search" aria-label="Search another movie" placeholder="Try Dune: Part Two, Anatomy of a Fall, Napoleon..." class="flex-1 rounded-full border border-border bg-background px-gutter-md py-2 font-body text-body-md text-primary-text placeholder:text-secondary-text focus:border-primary-text focus:ring-0">
+              <button type="submit" class="px-gutter-lg py-2 rounded-full bg-primary-text text-white font-label text-label-md hover:bg-on-verdict-good transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Analyse</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Visual Sentiment Distribution -->
+          <section aria-label="Sentiment distribution" class="bg-surface border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-primary-text" data-design-text-token="headline-sm">Sentiment distribution</h2>
+              <span id="dist-total" class="font-mono text-mono-sm text-secondary-text tabular-nums" data-design-text-token="mono-sm">1,420 REVIEWS</span>
+            </div>
+            <div class="w-full h-5 rounded-full overflow-hidden flex border border-border bg-background">
+              <div id="bar-pos" style="width: 84%" class="bg-muted-sage h-full transition-colors duration-state-change" aria-label="Positive sentiment 84%"></div>
+              <div id="bar-neu" style="width: 11%" class="bg-butter-yellow h-full transition-colors duration-state-change" aria-label="Neutral sentiment 11%"></div>
+              <div id="bar-neg" style="width: 5%" class="bg-soft-blush h-full transition-colors duration-state-change" aria-label="Negative sentiment 5%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-full bg-muted-sage border border-border shrink-0"></span>
+                <span id="pct-pos" class="font-mono text-mono-sm text-primary-text tabular-nums" data-design-text-token="mono-sm">POSITIVE · 84%</span>
+              </div>
+              <div class="flex items-center justify-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-full bg-butter-yellow border border-border shrink-0"></span>
+                <span id="pct-neu" class="font-mono text-mono-sm text-secondary-text tabular-nums" data-design-text-token="mono-sm">NEUTRAL · 11%</span>
+              </div>
+              <div class="flex items-center justify-end gap-gutter-xs">
+                <span class="w-3 h-3 rounded-full bg-soft-blush border border-border shrink-0"></span>
+                <span id="pct-neg" class="font-mono text-mono-sm text-primary-text tabular-nums" data-design-text-token="mono-sm">NEGATIVE · 5%</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Positive & Negative Audience Insights -->
+          <section aria-label="Audience insights" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="bg-primary-sage border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-on-verdict-good text-headline-sm" aria-hidden="true">thumb_up</span>
+                <h2 class="font-headline text-headline-sm text-on-primary-sage" data-design-text-token="headline-sm">What viewers loved</h2>
+              </header>
+              <ul id="loved-list" class="flex flex-col gap-gutter-sm list-disc pl-5 font-body text-body-md text-on-primary-sage text-pretty">
+                <li>Greta Lee and Teo Yoo&#39;s understated chemistry carries every scene.</li>
+                <li>A rare romantic drama that avoids melodrama in favour of honest longing.</li>
+                <li>The final five minutes resonate long after the credits roll.</li>
+              </ul>
+            </article>
+
+            <article class="bg-soft-blush border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-on-verdict-bad text-headline-sm" aria-hidden="true">thumb_down</span>
+                <h2 class="font-headline text-headline-sm text-on-soft-blush" data-design-text-token="headline-sm">What viewers disliked</h2>
+              </header>
+              <ul id="disliked-list" class="flex flex-col gap-gutter-sm list-disc pl-5 font-body text-body-md text-on-soft-blush text-pretty">
+                <li>Deliberate, unhurried pacing feels slow to viewers expecting big plot turns.</li>
+                <li>Arthur&#39;s perspective remains lightly sketched compared to Nora and Hae Sung.</li>
+              </ul>
+            </article>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Subtle Editorial Footer -->
+    <footer class="w-full border-t border-border bg-background">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-on-background" data-design-text-token="body-sm">
+          Cinemood distills public review samples into clear audience verdicts. Sample sentiment does not represent every viewer.
+        </p>
+        <span class="font-mono text-mono-sm text-on-background shrink-0" data-design-text-token="mono-sm">NO FABRICATED DATA</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-banner" role="status" hidden class="fixed bottom-6 right-6 z-50 bg-primary-text text-white px-gutter-lg py-3 rounded-full flex items-center gap-gutter-sm border border-border">
+    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+    <span id="toast-text" class="font-label text-label-md" data-design-text-token="label-md">Copied to clipboard</span>
+  </div>
+
+  <script data-stitch-original-script="3d63d8604cffe86d===../../images/poster_past_lives.jpg|||2710fe23c03ff576===../../images/poster_anatomy_fall.jpg|||3189681335dd4639===../../images/poster_dune_two.jpg">
+    (function () {
+      const DATA = {
+        "past-lives": {
+          title: "Past Lives",
+          meta: "2023 · CELINE SONG · 106 MIN",
+          genre: "Drama · Romance · A24",
+          poster: "https://lh3.googleusercontent.com/aida/ALJJyrC2g3IDbLB1hI1RfYXusDTn4eiVmE2ekXa3T_LF3hmQ47cGDEttrRuhxKS5NDjO96abnT-Z5ByXYrltHYe4AXWOAS9k16zz00dnoBVgHyjV2tHrqG-_QBVN90mkquBfWlFOCjd4Wz0kCgbZlDH7EurP_e5kfsv_8aAxeac7sqIoLD3FCdAZx26ORfG3G9oONvFVz0LzWKZhUylPGJv_4d1mcBwgFSt4Aqhfj9C3jO2cq3hDXU-4EBlQyDQ",
+          verdict: "Good",
+          summary: "Viewers praised the quiet emotional restraint and lived-in performances, while a smaller group wished for a brisker middle act.",
+          pos: 84, neu: 11, neg: 5,
+          count: "1,420",
+          sources: "Aggregated from 1,420 verified public reviews across Letterboxd, Rotten Tomatoes Audience, and Metacritic User.",
+          loved: [
+            "Greta Lee and Teo Yoo's understated chemistry carries every scene.",
+            "A rare romantic drama that avoids melodrama in favour of honest longing.",
+            "The final five minutes resonate long after the credits roll."
+          ],
+          disliked: [
+            "Deliberate, unhurried pacing feels slow to viewers expecting big plot turns.",
+            "Arthur's perspective remains lightly sketched compared to Nora and Hae Sung."
+          ]
+        },
+        "napoleon": {
+          title: "Napoleon",
+          meta: "2023 · RIDLEY SCOTT · 158 MIN",
+          genre: "History · Drama · Apple Original",
+          poster: "https://lh3.googleusercontent.com/aida/ALJJyrCzcunKhF9QMppcHu_03l61_njRe752pJA3IlOui0VZeN2Xe5ArH_P7s727jCQI7owihVtTNgbZ3EnRiRZJ6LfCjPGpgtmZJ5FPv0D5JdFjtWaAzX6TE66L4eiKQ_1AHb1RSLHgxpVs4HUB1wDWNjK8gJu4KC2mX5i1S-BlGXKiAayVZurgr4SrrLvv2GAAtEpEdnxWBasQ1_hWSpILv9ONCRR-KLt_IrzNgJhXVd5nRMh0lGO1r2tvzQE4D5Q",
+          verdict: "Average",
+          summary: "Viewers admired the grand battle set pieces and dry humour, but felt the rushed biographical structure flattened its central characters.",
+          pos: 46, neu: 28, neg: 26,
+          count: "1,650",
+          sources: "Aggregated from 1,650 verified public reviews across Letterboxd, IMDb User, and Metacritic User.",
+          loved: [
+            "Austerlitz and Waterloo battle sequences deliver visceral historical spectacle.",
+            "Vanessa Kirby brings sharp wit and poise to Josephine."
+          ],
+          disliked: [
+            "Skips rapidly between decades, leaving political motivations underexplained.",
+            "Joaquin Phoenix's deadpan portrayal clashed with expectations of a fiery tactician."
+          ]
+        },
+        "madame-web": {
+          title: "Madame Web",
+          meta: "2024 · S. J. CLARKSON · 116 MIN",
+          genre: "Action · Sci-Fi · Columbia",
+          poster: "https://lh3.googleusercontent.com/aida/ALJJyrCPvObG5E4nxJGHXLURjpia9ypV559szRXmcGP_zKS9ZaxQRRxCLPn_mpcsxY2dJPw2Li9h56a-WzOhYS9PmdyUOm3p1d3oefze18Nk7quVJi1nHnEMZG0cZrsdKFoNvWxYrKeoUtyXT3lQncrFprXy3KtJcUWSZ8XG_IsykTW9pmYxL4XefiqTahbrzwYN-n_6jzr5A1Rb1gcHDwcC9ZoVYicSUnKyFxsDd_pz-Us5BMypSbaSdq9IuQ",
+          verdict: "Bad",
+          summary: "Audiences found the screenplay disjointed and the ADR dialogue distracting, though a handful enjoyed its campy, unintentional humour.",
+          pos: 14, neu: 19, neg: 67,
+          count: "2,110",
+          sources: "Aggregated from 2,110 verified public reviews across Rotten Tomatoes Audience, Letterboxd, and IMDb User.",
+          loved: [
+            "Dakota Johnson's dry, deadpan delivery gives certain scenes accidental charm.",
+            "A nostalgic early-2000s aesthetic that some viewers enjoyed as midnight-movie camp."
+          ],
+          disliked: [
+            "Noticeably re-dubbed villain dialogue breaks immersion throughout.",
+            "Promised superhero suits appear only in brief flash-forwards.",
+            "Choppy editing makes action sequences hard to follow."
+          ]
+        }
+      };
+
+      const toast = document.getElementById("toast-banner");
+      const toastText = document.getElementById("toast-text");
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 2400);
+      }
+
+      function applyFilm(key) {
+        const d = DATA[key];
+        if (!d) return;
+        document.getElementById("movie-poster").src = d.poster;
+        document.getElementById("movie-poster").alt = `Editorial poster for ${d.title}`;
+        document.getElementById("movie-title").textContent = d.title;
+        document.getElementById("movie-meta").textContent = d.meta;
+        document.getElementById("movie-genre").textContent = d.genre;
+        document.getElementById("sample-count-badge").textContent = `N = ${d.count}`;
+        document.getElementById("sample-sources").textContent = d.sources;
+        document.getElementById("audience-summary").textContent = d.summary;
+        document.getElementById("dist-total").textContent = `${d.count} REVIEWS`;
+        document.getElementById("bar-pos").style.width = `${d.pos}%`;
+        document.getElementById("bar-neu").style.width = `${d.neu}%`;
+        document.getElementById("bar-neg").style.width = `${d.neg}%`;
+        document.getElementById("pct-pos").textContent = `POSITIVE · ${d.pos}%`;
+        document.getElementById("pct-neu").textContent = `NEUTRAL · ${d.neu}%`;
+        document.getElementById("pct-neg").textContent = `NEGATIVE · ${d.neg}%`;
+        document.getElementById("loved-list").innerHTML = d.loved.map(x => `<li>${x}</li>`).join("");
+        document.getElementById("disliked-list").innerHTML = d.disliked.map(x => `<li>${x}</li>`).join("");
+
+        const pill = document.getElementById("verdict-pill");
+        const icon = document.getElementById("verdict-icon");
+        const label = document.getElementById("verdict-label");
+        pill.className = "inline-flex items-center gap-gutter-sm px-gutter-lg py-2 rounded-full border border-border " +
+          (d.verdict === "Good" ? "bg-verdict-good text-on-verdict-good" : d.verdict === "Average" ? "bg-verdict-average text-on-verdict-average" : "bg-verdict-bad text-on-verdict-bad");
+        icon.textContent = d.verdict === "Good" ? "sentiment_satisfied" : d.verdict === "Average" ? "sentiment_neutral" : "sentiment_dissatisfied";
+        label.textContent = d.verdict;
+
+        document.querySelectorAll(".film-tab").forEach(btn => {
+          const active = btn.dataset.film === key;
+          btn.classList.toggle("bg-primary-text", active);
+          btn.classList.toggle("text-white", active);
+          btn.classList.toggle("bg-surface", !active);
+          btn.classList.toggle("border", !active);
+          btn.classList.toggle("border-border", !active);
+          btn.classList.toggle("text-primary-text", !active);
+        });
+      }
+
+      document.querySelectorAll(".film-tab").forEach(btn => {
+        btn.addEventListener("click", () => applyFilm(btn.dataset.film));
+      });
+
+      document.getElementById("copy-summary-btn").addEventListener("click", () => {
+        const title = document.getElementById("movie-title").textContent;
+        const verdict = document.getElementById("verdict-label").textContent;
+        const summary = document.getElementById("audience-summary").textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(`${title} — Verdict: ${verdict}. ${summary}`).catch(() => {});
+        }
+        showToast("Audience summary copied");
+      });
+
+      document.getElementById("share-results-btn").addEventListener("click", () => {
+        showToast("Shareable results link copied");
+      });
+
+      const quickForm = document.getElementById("quick-search-form");
+      document.getElementById("toggle-search-btn").addEventListener("click", () => {
+        quickForm.hidden = !quickForm.hidden;
+        if (!quickForm.hidden) document.getElementById("quick-search-input").focus();
+      });
+
+      quickForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("quick-search-input").value.trim().toLowerCase();
+        if (val.includes("napoleon")) applyFilm("napoleon");
+        else if (val.includes("madame")) applyFilm("madame-web");
+        else applyFilm("past-lives");
+        quickForm.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

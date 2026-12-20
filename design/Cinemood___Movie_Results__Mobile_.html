@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinemood — Movie Results (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fae90da3b4b5a942===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F5EB',
+        'on-background': '#242923',
+        'surface': '#FFFFFF',
+        'on-surface': '#242923',
+        'primary-sage': '#DDE8D5',
+        'on-primary-sage': '#242923',
+        'muted-sage': '#A9C49B',
+        'on-muted-sage': '#242923',
+        'butter-yellow': '#F4E6AD',
+        'on-butter-yellow': '#242923',
+        'soft-blush': '#F1D9D4',
+        'on-soft-blush': '#242923',
+        'powder-blue': '#D9E7E8',
+        'on-powder-blue': '#242923',
+        'primary-text': '#242923',
+        'secondary-text': '#70786D',
+        'border': '#D8DED3',
+        'white': '#FFFFFF',
+        'verdict-good': '#DDEBD8',
+        'on-verdict-good': '#315E39',
+        'verdict-average': '#F5EAC4',
+        'on-verdict-average': '#826321',
+        'verdict-bad': '#F1D9D4',
+        'on-verdict-bad': '#8B4840',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Compact Mobile Navigation -->
+    <header class="w-full border-b border-border bg-background">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary-sage border border-border text-primary-text">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">theaters</span>
+          </span>
+          <span class="font-display text-headline-sm text-primary-text" data-design-text-token="headline-sm">Cinemood</span>
+        </a>
+        <button type="button" id="mobile-search-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface border border-border font-label text-label-md text-primary-text">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">search</span>
+          <span data-design-text-token="label-md">New search</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Recomposed Single-Column Mobile Layout -->
+    <main id="top" class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Compact Movie Identity Row -->
+      <section class="flex items-center gap-gutter-md bg-surface border border-border rounded-xl p-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2g3IDbLB1hI1RfYXusDTn4eiVmE2ekXa3T_LF3hmQ47cGDEttrRuhxKS5NDjO96abnT-Z5ByXYrltHYe4AXWOAS9k16zz00dnoBVgHyjV2tHrqG-_QBVN90mkquBfWlFOCjd4Wz0kCgbZlDH7EurP_e5kfsv_8aAxeac7sqIoLD3FCdAZx26ORfG3G9oONvFVz0LzWKZhUylPGJv_4d1mcBwgFSt4Aqhfj9C3jO2cq3hDXU-4EBlQyDQ" alt="Editorial poster for Past Lives" class="w-20 h-28 object-cover rounded-lg border border-border shrink-0" data-stitch-original-src="3d63d8604cffe86d===../../images/poster_past_lives.jpg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-headline-lg-mobile text-primary-text" data-design-text-token="headline-lg-mobile">Past Lives</h1>
+          <p class="font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">2023 · CELINE SONG</p>
+          <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Drama · 106 min</p>
+        </div>
+      </section>
+
+      <!-- Above-the-Fold Verdict & One-Sentence Summary -->
+      <section aria-label="Audience verdict and summary" class="bg-surface border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-component-id="badge-verdict-good" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-verdict-good text-on-verdict-good border border-border">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">sentiment_satisfied</span>
+            <span class="font-display text-headline-lg-mobile" data-design-text-token="headline-lg-mobile">Good</span>
+          </span>
+          <span class="font-mono text-mono-sm text-secondary-text tabular-nums" data-design-text-token="mono-sm">1,420 REVIEWS</span>
+        </div>
+        <p class="font-body text-body-md text-primary-text text-pretty" data-design-text-token="body-md">
+          Viewers praised the quiet emotional restraint and lived-in performances, while a smaller group wished for a brisker middle act.
+        </p>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="mobile-copy-btn" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-surface border border-border font-label text-label-md text-primary-text">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-md">Copy summary</span>
+          </button>
+          <button type="button" id="mobile-share-btn" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-primary-sage border border-border font-label text-label-md text-on-primary-sage">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">share</span>
+            <span data-design-text-token="label-md">Share</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sentiment Distribution -->
+      <section class="bg-surface border border-border rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-primary-text" data-design-text-token="headline-sm">Sentiment distribution</h2>
+        <div class="w-full h-4 rounded-full overflow-hidden flex border border-border">
+          <div style="width: 84%" class="bg-muted-sage h-full"></div>
+          <div style="width: 11%" class="bg-butter-yellow h-full"></div>
+          <div style="width: 5%" class="bg-soft-blush h-full"></div>
+        </div>
+        <div class="flex items-center justify-between font-mono text-mono-sm text-primary-text tabular-nums">
+          <span data-design-text-token="mono-sm">POS 84%</span>
+          <span class="text-secondary-text" data-design-text-token="mono-sm">NEU 11%</span>
+          <span data-design-text-token="mono-sm">NEG 5%</span>
+        </div>
+      </section>
+
+      <!-- Stacked Audience Insights -->
+      <article class="bg-primary-sage border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-on-verdict-good text-headline-sm" aria-hidden="true">thumb_up</span>
+          <h2 class="font-headline text-headline-sm text-on-primary-sage" data-design-text-token="headline-sm">What viewers loved</h2>
+        </header>
+        <ul class="flex flex-col gap-gutter-xs list-disc pl-5 font-body text-body-sm text-on-primary-sage">
+          <li>Greta Lee and Teo Yoo&#39;s understated chemistry carries every scene.</li>
+          <li>A rare romantic drama that avoids melodrama in favour of honest longing.</li>
+          <li>The final five minutes resonate long after the credits roll.</li>
+        </ul>
+      </article>
+
+      <article class="bg-soft-blush border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-on-verdict-bad text-headline-sm" aria-hidden="true">thumb_down</span>
+          <h2 class="font-headline text-headline-sm text-on-soft-blush" data-design-text-token="headline-sm">What viewers disliked</h2>
+        </header>
+        <ul class="flex flex-col gap-gutter-xs list-disc pl-5 font-body text-body-sm text-on-soft-blush">
+          <li>Deliberate, unhurried pacing feels slow to viewers expecting big plot turns.</li>
+          <li>Arthur&#39;s perspective remains lightly sketched compared to Nora and Hae Sung.</li>
+        </ul>
+      </article>
+
+      <!-- Sample Transparency -->
+      <article class="bg-butter-yellow border border-border rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-on-butter-yellow" data-design-text-token="mono-sm">REVIEW SAMPLE · 1,420 REVIEWS</span>
+        <p class="font-body text-body-sm text-on-butter-yellow text-pretty" data-design-text-token="body-sm">
+          Letterboxd, Rotten Tomatoes Audience, and Metacritic User. Reflects this sample, not the entire movie audience.
+        </p>
+      </article>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="border-t border-border bg-background px-gutter-md py-gutter-md">
+      <p class="font-mono text-mono-sm text-on-background text-center" data-design-text-token="mono-sm">CINEMOOD · NO FABRICATED DATA</p>
+    </footer>
+  </div>
+
+  <div id="mobile-toast" role="status" hidden class="fixed bottom-4 left-4 right-4 z-50 bg-primary-text text-white px-gutter-md py-2.5 rounded-full flex items-center justify-center gap-gutter-xs border border-border">
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+    <span id="mobile-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Copied</span>
+  </div>
+
+  <script>
+    (function () {
+      const t = document.getElementById("mobile-toast");
+      const tt = document.getElementById("mobile-toast-text");
+      function notify(msg) {
+        tt.textContent = msg;
+        t.hidden = false;
+        setTimeout(() => { t.hidden = true; }, 2200);
+      }
+      document.getElementById("mobile-copy-btn").addEventListener("click", () => notify("Summary copied"));
+      document.getElementById("mobile-share-btn").addEventListener("click", () => notify("Results link copied"));
+      document.getElementById("mobile-search-btn").addEventListener("click", () => notify("Search opened"));
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Cinemood",
+  "description": "Turn scattered public movie reviews into one clear audience verdict, a single-sentence summary, and what viewers genuinely loved or disliked.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

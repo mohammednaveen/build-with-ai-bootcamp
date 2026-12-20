@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinemood — Analysis Loading (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fae90da3b4b5a942===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F4F5EB',
+        'on-background': '#242923',
+        'surface': '#FFFFFF',
+        'on-surface': '#242923',
+        'primary-sage': '#DDE8D5',
+        'on-primary-sage': '#242923',
+        'muted-sage': '#A9C49B',
+        'on-muted-sage': '#242923',
+        'butter-yellow': '#F4E6AD',
+        'on-butter-yellow': '#242923',
+        'soft-blush': '#F1D9D4',
+        'on-soft-blush': '#242923',
+        'powder-blue': '#D9E7E8',
+        'on-powder-blue': '#242923',
+        'primary-text': '#242923',
+        'secondary-text': '#70786D',
+        'border': '#D8DED3',
+        'white': '#FFFFFF',
+        'verdict-good': '#DDEBD8',
+        'on-verdict-good': '#315E39',
+        'verdict-average': '#F5EAC4',
+        'on-verdict-average': '#826321',
+        'verdict-bad': '#F1D9D4',
+        'on-verdict-bad': '#8B4840',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Compact Mobile Header -->
+    <header class="w-full border-b border-border bg-background">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary-sage border border-border text-primary-text">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">theaters</span>
+          </span>
+          <span class="font-display text-headline-sm text-primary-text" data-design-text-token="headline-sm">Cinemood</span>
+        </a>
+        <button type="button" id="replay-stages-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface border border-border font-label text-label-md text-primary-text hover:bg-butter-yellow transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Step stages</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Recomposed Mobile Loading Flow -->
+    <main id="top" class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Progress Stage Card -->
+      <section aria-live="polite" class="bg-surface border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">AUDIENCE DIGEST</span>
+          <span id="stage-badge" class="font-mono text-mono-sm text-on-primary-sage bg-primary-sage border border-border px-gutter-sm py-1 rounded-full tabular-nums" data-design-text-token="mono-sm">STAGE 3 OF 4</span>
+        </div>
+
+        <h1 class="font-display text-headline-lg-mobile text-primary-text" data-design-text-token="headline-lg-mobile">
+          Past Lives (2023)
+        </h1>
+
+        <!-- 4 Meaningful Progress Stages (Vertical Mobile Stack) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div data-stage-card="0" class="p-gutter-sm rounded-lg border border-border bg-primary-sage flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg text-on-primary-sage" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-md text-on-primary-sage" data-design-text-token="label-md">Finding reviews</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-primary-sage" data-design-text-token="mono-sm">DONE</span>
+          </div>
+
+          <div data-stage-card="1" class="p-gutter-sm rounded-lg border border-border bg-primary-sage flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg text-on-primary-sage" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-md text-on-primary-sage" data-design-text-token="label-md">Gathering audience opinions</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-primary-sage" data-design-text-token="mono-sm">DONE</span>
+          </div>
+
+          <div data-stage-card="2" class="p-gutter-sm rounded-lg border border-primary-text bg-butter-yellow flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg text-on-butter-yellow" aria-hidden="true">analytics</span>
+              <span class="font-label text-label-md text-on-butter-yellow" data-design-text-token="label-md">Analysing sentiment</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-butter-yellow" data-design-text-token="mono-sm">ACTIVE</span>
+          </div>
+
+          <div data-stage-card="3" class="p-gutter-sm rounded-lg border border-border bg-background flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg text-on-background" aria-hidden="true">fact_check</span>
+              <span class="font-label text-label-md text-on-background" data-design-text-token="label-md">Preparing the verdict</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-background" data-design-text-token="mono-sm">NEXT</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Skeleton Matching MovieResultsMobile Layout -->
+      <section aria-label="Loading mobile results layout" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md bg-surface border border-border rounded-xl p-gutter-md">
+          <div class="w-20 h-28 rounded-lg bg-primary-sage border border-border shrink-0 flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-lg text-on-primary-sage" aria-hidden="true">movie</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="h-5 w-3/4 rounded-sm bg-primary-sage"></div>
+            <div class="h-4 w-1/2 rounded-sm bg-background"></div>
+            <div class="h-4 w-1/3 rounded-sm bg-background"></div>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="h-9 w-28 rounded-full bg-butter-yellow border border-border"></div>
+            <div class="h-4 w-24 rounded-sm bg-background"></div>
+          </div>
+          <div class="h-4 w-full rounded-sm bg-background"></div>
+          <div class="h-4 w-5/6 rounded-sm bg-background"></div>
+        </div>
+
+        <div class="bg-primary-sage border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="h-5 w-40 rounded-sm bg-surface"></div>
+          <div class="h-4 w-full rounded-sm bg-surface"></div>
+          <div class="h-4 w-4/5 rounded-sm bg-surface"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="border-t border-border bg-background px-gutter-md py-gutter-md">
+      <p class="font-mono text-mono-sm text-on-background text-center" data-design-text-token="mono-sm">CINEMOOD · NO FABRICATED DATA</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let current = 2;
+      const badge = document.getElementById("stage-badge");
+      const cards = document.querySelectorAll("[data-stage-card]");
+      document.getElementById("replay-stages-btn").addEventListener("click", () => {
+        current = (current + 1) % 4;
+        badge.textContent = `STAGE ${current + 1} OF 4`;
+        cards.forEach((c, idx) => {
+          const status = c.querySelectorAll("span")[2];
+          c.classList.remove("bg-primary-sage", "bg-butter-yellow", "bg-background", "border-primary-text", "border-border");
+          if (idx < current) {
+            c.classList.add("bg-primary-sage", "border-border");
+            status.textContent = "DONE";
+          } else if (idx === current) {
+            c.classList.add("bg-butter-yellow", "border-primary-text");
+            status.textContent = "ACTIVE";
+          } else {
+            c.classList.add("bg-background", "border-border");
+            status.textContent = "NEXT";
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
